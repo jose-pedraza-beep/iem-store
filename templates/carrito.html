@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4"><i class="fas fa-shopping-cart"></i> Mi Carrito</h1>
+    
+    {% if carrito %}
+    <div class="row">
+        <div class="col-md-8">
+            {% for item in carrito %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            <img src="{{ url_for('static', filename='images/' + item.producto.imagen) }}" 
+                                 class="img-fluid rounded" alt="{{ item.producto.nombre }}"
+                                 style="height: 80px; object-fit: cover; background: #f8f9fa;">
+                        </div>
+                        <div class="col-md-4">
+                            <h5 class="card-title">{{ item.producto.nombre }}</h5>
+                            <span class="badge bg-secondary">{{ item.producto.categoria }}</span>
+                        </div>
+                        <div class="col-md-2">
+                            <p class="h5">${{ item.producto.precio }}</p>
+                        </div>
+                        <div class="col-md-2">
+                            <form action="{{ url_for('actualizar_carrito', item_id=item.id) }}" method="POST" class="d-flex">
+                                <input type="number" name="cantidad" value="{{ item.cantidad }}" 
+                                       min="1" max="{{ item.producto.stock }}" class="form-control form-control-sm">
+                                <button type="submit" class="btn btn-sm btn-outline-primary ms-1">
+                                    <i class="fas fa-sync"></i>
+                                </button>
+                            </form>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="{{ url_for('eliminar_carrito', item_id=item.id) }}" 
+                               class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Resumen del Pedido</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span>${{ total }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Envío:</span>
+                        <span class="text-success">Gratis</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <strong>Total:</strong>
+                        <strong>${{ total }}</strong>
+                    </div>
+                    <a href="{{ url_for('checkout') }}" class="btn btn-primary w-100">
+                        <i class="fas fa-credit-card"></i> Proceder al Pago
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <h3>Tu carrito está vacío</h3>
+        <p class="text-muted">Agrega algunos productos increíbles a tu carrito</p>
+        <a href="{{ url_for('productos') }}" class="btn btn-primary">
+            <i class="fas fa-shopping-bag"></i> Ver Productos
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

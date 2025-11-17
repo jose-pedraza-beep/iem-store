@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Audífonos IEM Profesionales</h1>
+        <p class="lead">Calidad de sonido superior para músicos, gamers y audiófilos</p>
+        <a href="{{ url_for('productos') }}" class="btn btn-light btn-lg mt-3">
+            <i class="fas fa-shopping-bag"></i> Ver Productos
+        </a>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Productos Destacados</h2>
+        <div class="row">
+            {% for producto in productos %}
+            <div class="col-md-4 col-lg-4">
+                <div class="card producto-card h-100">
+                    <div class="position-relative">
+                        <img src="{{ url_for('static', filename='images/' + producto.imagen) }}" 
+                             class="card-img-top" alt="{{ producto.nombre }}"
+                             style="height: 200px; object-fit: cover; background: #f8f9fa;">
+                        <span class="position-absolute top-0 end-0 badge bg-{{ 'success' if producto.stock > 0 else 'danger' }} m-2">
+                            {{ producto.stock }} en stock
+                        </span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ producto.nombre }}</h5>
+                        <span class="badge bg-primary badge-categoria mb-2">{{ producto.categoria }}</span>
+                        <p class="card-text flex-grow-1">{{ producto.descripcion }}</p>
+                        <div class="mt-auto">
+                            <h4 class="text-primary">${{ producto.precio }}</h4>
+                            {% if producto.stock > 0 %}
+                                <form action="{{ url_for('agregar_carrito', producto_id=producto.id) }}" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-cart-plus"></i> Agregar
+                                    </button>
+                                </form>
+                            {% else %}
+                                <button class="btn btn-secondary" disabled>
+                                    <i class="fas fa-times"></i> Agotado
+                                </button>
+                            {% endif %}
+                            <a href="{{ url_for('detalle_producto', producto_id=producto.id) }}" 
+                               class="btn btn-outline-primary">
+                                <i class="fas fa-info-circle"></i> Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('productos') }}" class="btn btn-outline-primary btn-lg">
+                Ver Todos los Productos <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <i class="fas fa-shipping-fast feature-icon text-primary"></i>
+                <h4>Envío Rápido</h4>
+                <p>Entrega en 24-48 horas</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-shield-alt feature-icon text-primary"></i>
+                <h4>Garantía</h4>
+                <p>2 años de garantía en todos los productos</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-headset feature-icon text-primary"></i>
+                <h4>Soporte Expertos</h4>
+                <p>Asesoramiento especializado</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
